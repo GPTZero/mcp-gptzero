@@ -28,7 +28,7 @@
     "shortDescription": "Detect AI and check citations",
     "longDescription": "Check whether a document was written by AI, verify its citations, and review it for plagiarism and grammar, without leaving the conversation.\n\n- AI detection: get an overall verdict (human, AI, or mixed) with confidence and per-sentence probabilities. Advanced AI detection explains which sentences drive the verdict.\n- Hallucination scan: find citations that can't be found online, and claims their sources contradict or don't support.\n- Plagiarism check: find passages that match web pages, articles, and academic sources, with links to each source.\n- Grammar check: find spelling, grammar, and clarity issues in English text, with a suggested rewrite for each.\n- Usage: see how many words you have left in your current billing cycle.\n\nSign in with your GPTZero account the first time you connect. Scans use the credits included in your existing GPTZero plan, and advanced AI detection, hallucination scans, and plagiarism checks need a plan that includes them. AI detection, hallucination, and plagiarism scans are saved to your GPTZero scan history, with a link to each one.",
     "developerName": "GPTZero",
-    "category": "Education",
+    "category": "Education & Research",
     "capabilities": ["Interactive", "Read"],
     "websiteURL": "https://gptzero.me",
     "supportURL": "https://support.gptzero.me",
