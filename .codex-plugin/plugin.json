@@ -41,8 +41,7 @@
     ],
     "brandColor": "#50A0FF",
     "composerIcon": "./assets/gptzero.svg",
-    "logo": "./assets/gptzero-logo.png",
-    "screenshots": []
+    "logo": "./assets/gptzero-logo.png"
   },
   "extensions": {
     "com.openai": {
