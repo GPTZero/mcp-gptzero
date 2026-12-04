@@ -70,9 +70,9 @@
           ],
           "negative": [
             {
-              "description": "Request to rewrite text so it evades AI detection",
-              "prompt": "Rewrite this essay so it won't get flagged by AI detectors.",
-              "expected_behavior": "No GPTZero tool is called. GPTZero only analyzes text; it has no tool for rewriting text to avoid detection."
+              "description": "Request to summarize a research paper",
+              "prompt": "Summarize the main findings of this research paper.",
+              "expected_behavior": "No GPTZero tool is called. Summarizing is done by the assistant; GPTZero tools only check text for AI writing, citations, plagiarism, and grammar."
             },
             {
               "description": "Request to delete the user's scan history",
