@@ -19,10 +19,5 @@
   "privacyPolicyUrl": "https://gptzero.me/privacy-policy.html",
   "termsOfServiceUrl": "https://gptzero.me/terms-of-use.html",
   "skills": "./skills/",
-  "mcpServers": {
-    "gptzero": {
-      "type": "http",
-      "url": "https://api.gptzero.me/mcp"
-    }
-  }
+  "mcpServers": "./.mcp.json"
 }
