@@ -9,7 +9,10 @@
             "type": "oauth",
             "client": {
               "mode": "dcr"
-            }
+            },
+            "authorizationUrl": "https://api.gptzero.me/mcp/oauth/authorize",
+            "tokenUrl": "https://api.gptzero.me/mcp/oauth/token",
+            "registrationUrl": "https://api.gptzero.me/mcp/oauth/register"
           }
         }
       }
