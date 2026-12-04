@@ -2,7 +2,17 @@
   "mcpServers": {
     "gptzero": {
       "type": "http",
-      "url": "https://api.gptzero.me/mcp"
+      "url": "https://api.gptzero.me/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

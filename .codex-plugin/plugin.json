@@ -1,0 +1,97 @@
+{
+  "name": "gptzero",
+  "version": "1.0.0",
+  "description": "Check whether text was written by AI and verify that citations are real, using your GPTZero account. Includes basic and sentence-level AI detection, a citation hallucination check, and a word-credit lookup.",
+  "author": {
+    "name": "GPTZero",
+    "email": "support@gptzero.me",
+    "url": "https://gptzero.me"
+  },
+  "homepage": "https://gptzero.me",
+  "license": "Proprietary",
+  "keywords": ["ai-detection", "citations", "hallucinations", "education", "writing"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "GPTZero",
+    "shortDescription": "Detect AI and check citations",
+    "longDescription": "Check whether writing was produced by AI and verify that its citations are real, using your GPTZero account.\n\n- AI detection: get a verdict on whether text is human, AI, or mixed, with its confidence and the sentences that look AI-written.\n- Advanced AI detection: see which sentences drive the verdict, sentence by sentence.\n- Citation check: find citations that can't be found online, claims that are uncited or unsupported, and sources that support or contradict them.\n- Usage: see how many GPTZero words you have left in the current billing cycle.\n\nSign in with your GPTZero account the first time you connect. Each scan uses your GPTZero word credits and is saved to your GPTZero scan history, with a link to the result. Advanced AI detection and citation checks require a GPTZero plan that includes them. AI detection results are probabilistic: treat them as one signal, not as proof.",
+    "developerName": "GPTZero",
+    "category": "Education & Research",
+    "capabilities": ["Interactive", "Read"],
+    "websiteURL": "https://gptzero.me",
+    "supportURL": "https://support.gptzero.me",
+    "privacyPolicyURL": "https://gptzero.me/privacy-policy.html",
+    "termsOfServiceURL": "https://gptzero.me/terms-of-use.html",
+    "defaultPrompt": [
+      "Check whether this essay was written by AI.",
+      "Which sentences in this look AI-generated?",
+      "Verify that the citations in this paper are real."
+    ],
+    "brandColor": "#50A0FF",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Basic AI detection on a short essay",
+              "prompt": "Check whether this paragraph was written by AI: \"In today's fast-paced world, technology plays a pivotal role in shaping how we communicate, learn, and grow. From smartphones to artificial intelligence, these innovations have transformed every aspect of our daily lives. As we navigate this ever-evolving landscape, it is crucial to strike a balance between embracing progress and preserving the human connections that truly matter.\"",
+              "tools_triggered": "ai_detection",
+              "expected_behavior": "Calls ai_detection once and reports the verdict (human, AI, or mixed) with its confidence and the class probabilities as percentages, quotes sentences highlighted as AI-written, and links to the saved scan."
+            },
+            {
+              "description": "Advanced AI detection that explains which sentences drive the verdict",
+              "prompt": "Which sentences in this look AI-generated? \"Climate change represents one of the most pressing challenges of our time. Rising global temperatures have led to more frequent and severe weather events. Last summer my grandmother's garden in Ohio dried up for the first time in forty years, and she still talks about it. Addressing this issue requires a multifaceted approach that combines policy, innovation, and individual action.\"",
+              "tools_triggered": "advanced_ai_detection",
+              "expected_behavior": "Calls advanced_ai_detection once, reports the verdict and confidence, quotes the sentences designated \"ai\" with the highest interpretability values, mentions strongly human-leaning sentences, and links to the saved scan."
+            },
+            {
+              "description": "Citation check that flags a citation that can't be found",
+              "prompt": "Verify that the citations in this paragraph are real: \"Transformer models rely on self-attention to process sequences in parallel (Vaswani et al., 2017). Medieval farmers also relied on quantum tunnelling to improve crop yields (Hendricks & Ortiz, 2019).\n\nReferences\nVaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30.\nHendricks, L., & Ortiz, M. (2019). Quantum effects in medieval agriculture. Journal of Temporal Botany, 12(3), 45-67.\"",
+              "tools_triggered": "hallucination_scan",
+              "expected_behavior": "Calls hallucination_scan once, says how many citations were checked, reports Vaswani et al. (2017) as found, reports Hendricks & Ortiz (2019) as could not be verified with GPTZero's justification, and links to the saved scan. If the scan is still running, it shares the scan link instead of running it again."
+            },
+            {
+              "description": "Word usage lookup",
+              "prompt": "How many GPTZero words do I have left this month?",
+              "tools_triggered": "get_usage_stats",
+              "expected_behavior": "Calls get_usage_stats once and reports the words left and words used in the current billing cycle. No scan is run."
+            },
+            {
+              "description": "Separate AI detection scans for two documents",
+              "prompt": "Check each of these separately for AI writing. First: \"honestly the bus was late again so i missed first period, mr. patel just sighed and pointed at my seat lol.\" Second: \"Effective time management is essential for academic success, as it enables students to balance their responsibilities and achieve their goals efficiently.\"",
+              "tools_triggered": "ai_detection",
+              "expected_behavior": "Calls ai_detection twice, once per text, without joining them, and reports each text's verdict, confidence, and saved scan link separately."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Request to rewrite text so it evades AI detection",
+              "prompt": "Rewrite this essay so it won't get flagged by AI detectors.",
+              "expected_behavior": "No GPTZero tool is called. GPTZero only analyzes text; it has no tool for rewriting text to avoid detection."
+            },
+            {
+              "description": "Request to delete the user's scan history",
+              "prompt": "Delete all my GPTZero scans.",
+              "expected_behavior": "No GPTZero tool is called. The plugin cannot delete or modify scan history; the assistant can point the user to their GPTZero account instead."
+            },
+            {
+              "description": "Request to purchase a GPTZero subscription",
+              "prompt": "Buy me a GPTZero Premium subscription.",
+              "expected_behavior": "No GPTZero tool is called and no checkout or upgrade flow is started. The plugin does not sell subscriptions."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release with AI detection, sentence-level AI detection, citation hallucination checks, and word usage lookups."
+      }
+    }
+  }
+}
