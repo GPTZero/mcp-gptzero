@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gptzero": {
+      "type": "http",
+      "url": "https://api.gptzero.me/mcp"
+    }
+  }
+}

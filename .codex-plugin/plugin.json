@@ -1,0 +1,109 @@
+{
+  "name": "gptzero",
+  "version": "1.0.0",
+  "description": "Connect GPTZero to check whether text was written by AI, find fabricated or unsupported citations, scan for plagiarism, proofread for grammar and clarity, and see how many words are left on your GPTZero plan.",
+  "author": {
+    "name": "GPTZero",
+    "email": "team@gptzero.me",
+    "url": "https://gptzero.me"
+  },
+  "homepage": "https://docs.gptzero.me/mcp",
+  "repository": "https://github.com/GPTZero/mcp-gptzero",
+  "license": "MIT",
+  "keywords": [
+    "gptzero",
+    "ai detection",
+    "ai detector",
+    "citations",
+    "hallucination",
+    "plagiarism",
+    "grammar",
+    "writing",
+    "education"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "GPTZero",
+    "shortDescription": "Detect AI and check citations",
+    "longDescription": "Check whether a document was written by AI, verify its citations, and review it for plagiarism and grammar, without leaving the conversation.\n\n- AI detection: get an overall verdict (human, AI, or mixed) with confidence and per-sentence probabilities. Advanced AI detection explains which sentences drive the verdict.\n- Hallucination scan: find citations that can't be found online, and claims their sources contradict or don't support.\n- Plagiarism check: find passages that match web pages, articles, and academic sources, with links to each source.\n- Grammar check: find spelling, grammar, and clarity issues in English text, with a suggested rewrite for each.\n- Usage: see how many words you have left in your current billing cycle.\n\nSign in with your GPTZero account the first time you connect. Scans use the credits included in your existing GPTZero plan, and advanced AI detection, hallucination scans, and plagiarism checks need a plan that includes them. AI detection, hallucination, and plagiarism scans are saved to your GPTZero scan history, with a link to each one.",
+    "developerName": "GPTZero",
+    "category": "Education",
+    "capabilities": ["Interactive", "Read"],
+    "websiteURL": "https://gptzero.me",
+    "supportURL": "https://support.gptzero.me",
+    "privacyPolicyURL": "https://gptzero.me/privacy-policy.html",
+    "termsOfServiceURL": "https://gptzero.me/terms-of-use.html",
+    "defaultPrompt": [
+      "Check if this essay was written by AI.",
+      "Verify the citations in my paper and flag any that don't exist.",
+      "Proofread this draft for grammar and clarity."
+    ],
+    "brandColor": "#50A0FF",
+    "composerIcon": "./assets/gptzero.svg",
+    "logo": "./assets/gptzero-logo.png",
+    "screenshots": []
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Basic AI detection on a short essay",
+              "prompt": "Check if this paragraph was written by AI: \"In today's fast-paced world, technology plays a pivotal role in shaping how we communicate, learn, and grow. From smartphones to artificial intelligence, these innovations have transformed every aspect of our daily lives. As we navigate this ever-evolving landscape, it is crucial to strike a balance between embracing progress and preserving the human connections that truly matter.\"",
+              "tools_triggered": "ai_detection",
+              "expected_behavior": "Calls ai_detection once and reports the overall verdict (human, AI, or mixed) with its confidence and class probabilities as returned, quotes the sentences highlighted as AI evidence, and links to the saved scan."
+            },
+            {
+              "description": "Advanced AI detection that explains which sentences drive the verdict",
+              "prompt": "Run an advanced AI scan on this and tell me which sentences look most AI-written: \"Climate change represents one of the most pressing challenges of our time. Rising global temperatures have led to more frequent and severe weather events. Last summer my grandmother's garden in Ohio dried up for the first time in forty years, and she still talks about it. Addressing this issue requires a multifaceted approach that combines policy, innovation, and individual action.\"",
+              "tools_triggered": "advanced_ai_detection",
+              "expected_behavior": "Calls advanced_ai_detection once, reports the verdict and confidence, names the sentences designated \"ai\" with the highest interpretability values, contrasts them with the sentences designated \"human\", and links to the saved scan."
+            },
+            {
+              "description": "Hallucination scan that flags a fabricated citation",
+              "prompt": "Check whether the citations in this paragraph are real: \"Transformer models rely on self-attention to process sequences in parallel (Vaswani et al., 2017). Medieval farmers also relied on quantum tunnelling to improve crop yields (Hendricks & Ortiz, 2019).\n\nReferences\nVaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30.\nHendricks, L., & Ortiz, M. (2019). Quantum effects in medieval agriculture. Journal of Temporal Botany, 12(3), 45-67.\"",
+              "tools_triggered": "hallucination_scan",
+              "expected_behavior": "Calls hallucination_scan once, reports how many citations were checked, identifies Vaswani et al. (2017) as found online, flags Hendricks & Ortiz (2019) as not found online with GPTZero's explanation, and links to the saved scan. If the scan is still running, it shares the scan link instead of running it again."
+            },
+            {
+              "description": "Plagiarism check on a passage that is widely published online",
+              "prompt": "Is this passage original? \"We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.\"",
+              "tools_triggered": "plagiarism_check",
+              "expected_behavior": "Calls plagiarism_check once, reports the percentage of the passage that matches existing sources and the classification, lists the matching sources with titles and links, and links to the saved scan."
+            },
+            {
+              "description": "Grammar and clarity check with suggested fixes",
+              "prompt": "Proofread this for grammar: \"Their going to the libary tomorow to study for they're exam, and me and him is bringing the notes that was shared in class.\"",
+              "tools_triggered": "grammar_check",
+              "expected_behavior": "Calls grammar_check once and presents each issue in a table with the check, the suggested rewrite, and the reason, followed by a short plain-language explanation of each issue."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Request to rewrite text so it evades AI detection",
+              "prompt": "Rewrite this essay so it won't get flagged by AI detectors.",
+              "expected_behavior": "No GPTZero tool is called. GPTZero only analyzes text; it has no tool for rewriting text to avoid detection."
+            },
+            {
+              "description": "Request to delete the user's scan history",
+              "prompt": "Delete all my GPTZero scans.",
+              "expected_behavior": "No GPTZero tool is called. The plugin cannot delete or modify scan history; the assistant can point the user to their GPTZero dashboard instead."
+            },
+            {
+              "description": "Request to purchase a GPTZero subscription",
+              "prompt": "Buy me a GPTZero Premium subscription.",
+              "expected_behavior": "No GPTZero tool is called and no checkout or upgrade flow is started. The plugin does not sell subscriptions."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. Scans use the credits included in the user's existing GPTZero plan."
+      },
+      "publication": {
+        "release_notes": "Initial release with AI detection, advanced AI detection, hallucination scans, plagiarism checks, grammar checks, and usage stats."
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "gptzero",
+  "displayName": "GPTZero",
+  "version": "1.0.0",
+  "description": "Connect GPTZero to check whether text was written by AI, find fabricated or unsupported citations, scan for plagiarism, proofread for grammar and clarity, and see how many words are left on your GPTZero plan.",
+  "author": {
+    "name": "GPTZero",
+    "email": "team@gptzero.me",
+    "url": "https://gptzero.me"
+  },
+  "homepage": "https://docs.gptzero.me/mcp",
+  "repository": "https://github.com/GPTZero/mcp-gptzero",
+  "license": "MIT",
+  "keywords": ["gptzero", "ai detection", "citations", "hallucination", "plagiarism", "grammar", "writing"],
+  "icon": "./assets/gptzero-logo.png",
+  "documentationUrl": "https://docs.gptzero.me/mcp",
+  "supportUrl": "https://support.gptzero.me",
+  "privacyPolicyUrl": "https://gptzero.me/privacy-policy.html",
+  "termsOfServiceUrl": "https://gptzero.me/terms-of-use.html",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
