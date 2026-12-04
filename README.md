@@ -1,45 +1,31 @@
 # GPTZero
 
-Connect [GPTZero](https://gptzero.me) to ChatGPT, Claude, Codex and other AI assistants to check whether text was written by AI, verify citations, scan for plagiarism and proofread, using your existing GPTZero plan.
+Check whether writing was produced by AI and verify that its citations are real, using your GPTZero account.
 
-This repository packages the GPTZero MCP server as a plugin for the ChatGPT and Claude directories. The server itself is hosted by GPTZero.
+## What it does
 
-## Server URL
+The plugin connects to the GPTZero MCP server at `https://api.gptzero.me/mcp` and adds two skills:
 
-```txt
-https://api.gptzero.me/mcp
-```
+- **detect-ai-writing**: scans text for AI writing with GPTZero's basic or advanced AI detection, and looks up how many GPTZero words you have left.
+- **check-citations**: runs GPTZero's hallucination scan, which checks whether each citation in a document exists online, flags uncited or unsupported claims, and retrieves sources that support or contradict them.
 
-You sign in with your GPTZero account the first time your assistant connects. No API key is needed. See the [MCP docs](https://docs.gptzero.me/mcp) for setup steps in each assistant.
+The server provides four tools: `ai_detection`, `advanced_ai_detection`, `hallucination_scan`, and `get_usage_stats`.
 
-## Tools
+## Use it
 
-- `ai_detection`: checks whether text is human-written, AI-generated or mixed.
-- `advanced_ai_detection`: a slower, more accurate AI scan that explains which sentences drive the result.
-- `hallucination_scan`: checks that citations exist and that claims are supported by their sources.
-- `plagiarism_check`: finds passages that match web pages, articles and academic sources.
-- `grammar_check`: finds spelling, grammar and clarity issues in English text and suggests a rewrite for each.
-- `get_usage_stats`: gets your word usage for the current billing cycle.
+Connect the GPTZero connector and sign in with your GPTZero account. Then paste or attach a document and ask, for example:
 
-Advanced AI detection, hallucination scans and plagiarism checks need a GPTZero plan that includes them. Scans use credits from your plan; see [how credits are calculated](https://support.gptzero.me/articles/8011707113-how-are-credits-used-calculated).
+- "Check whether this essay was written by AI."
+- "Which sentences in this look AI-generated?"
+- "Verify that the citations in this paper are real."
+- "How many GPTZero words do I have left this month?"
 
-## Skills
+The advanced AI scan and the hallucination scan require a paid GPTZero plan. AI detection results are probabilistic: treat them as one signal, not as proof.
 
-| Skill | What it does |
-| --- | --- |
-| [`identify-ai-writing`](skills/identify-ai-writing/SKILL.md) | Explains an AI detection verdict and the passages with the strongest AI and human signals |
-| [`verify-citations`](skills/verify-citations/SKILL.md) | Flags fabricated citations and claims their sources don't support |
-| [`scan-articles-for-ai`](skills/scan-articles-for-ai/SKILL.md) | Finds web or news articles and checks each one for AI writing |
-| [`proofread`](skills/proofread/SKILL.md) | Fixes spelling, grammar and clarity issues |
+## Data
 
-## Layout
-
-- `.mcp.json`: the hosted MCP server
-- `.codex-plugin/plugin.json`: ChatGPT and Codex manifest, including directory listing and review details
-- `.claude-plugin/plugin.json`: Claude manifest
-- `skills/`: workflow skills bundled with the plugin
-- `assets/`: icons
+When you run a scan, the text you ask to scan is sent to GPTZero at `api.gptzero.me`. Each scan uses your GPTZero word credits and is saved to your GPTZero scan history, where you can view it at `app.gptzero.me`. The usage lookup reads your plan and word usage for the current billing cycle. The plugin itself stores nothing and sends data nowhere else. See the [GPTZero privacy policy](https://gptzero.me/privacy-policy.html) and [terms of use](https://gptzero.me/terms-of-use.html).
 
 ## Support
 
-[support.gptzero.me](https://support.gptzero.me) or team@gptzero.me. See our [privacy policy](https://gptzero.me/privacy-policy.html) and [terms of use](https://gptzero.me/terms-of-use.html).
+Visit [support.gptzero.me](https://support.gptzero.me) or email support@gptzero.me.
