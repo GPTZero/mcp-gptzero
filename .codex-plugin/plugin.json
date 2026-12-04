@@ -1,7 +1,7 @@
 {
   "name": "gptzero",
   "version": "1.1.0",
-  "description": "Check whether text was written by AI, verify that citations are real, check for plagiarism, and proofread, using your GPTZero account. Includes basic and sentence-level AI detection, a citation hallucination check, a plagiarism scan, a grammar and clarity check, and a word-credit lookup.",
+  "description": "Check whether text was written by AI, verify that citations are real, check for plagiarism, and proofread, using your GPTZero account. Includes basic and sentence-level AI detection, a citation hallucination check, a plagiarism scan, a grammar and clarity check, and a usage lookup.",
   "author": {
     "name": "GPTZero",
     "email": "support@gptzero.me",
@@ -15,7 +15,7 @@
   "interface": {
     "displayName": "GPTZero",
     "shortDescription": "Detect AI and check citations",
-    "longDescription": "Check whether writing was produced by AI, verify that its citations are real, check it for plagiarism, and proofread it, using your GPTZero account.\n\n- AI detection: get a verdict on whether text is human, AI, or mixed, with its confidence and the sentences that look AI-written.\n- Advanced AI detection: see which sentences drive the verdict, sentence by sentence.\n- Citation check: find citations that can't be found online, claims that are uncited or unsupported, and sources that support or contradict them.\n- Plagiarism check: find passages that match web pages, articles, and academic sources, with links to each source, and claims that are missing citations.\n- Proofreading: find spelling, grammar, and clarity issues in English text, with a suggested rewrite for each.\n- Usage: see how many GPTZero words you have left in the current billing cycle.\n\nSign in with your GPTZero account the first time you connect. Each scan uses your GPTZero word credits. AI detection, citation, and plagiarism scans are saved to your GPTZero scan history, with a link to the result. Advanced AI detection, citation checks, and plagiarism checks require a GPTZero plan that includes them. AI detection results are probabilistic: treat them as one signal, not as proof.",
+    "longDescription": "Check whether writing was produced by AI, verify that its citations are real, check it for plagiarism, and proofread it, using your GPTZero account.\n\n- AI detection: get a verdict on whether text is human, AI, or mixed, with its confidence and the sentences that look AI-written.\n- Advanced AI detection: see which sentences drive the verdict, sentence by sentence.\n- Citation check: find citations that can't be found online, claims that are uncited or unsupported, and sources that support or contradict them.\n- Plagiarism check: find passages that match web pages, articles, and academic sources, with links to each source, and claims that are missing citations.\n- Proofreading: find spelling, grammar, and clarity issues in English text, with a suggested rewrite for each.\n- Usage: see how many GPTZero words you have left.\n\nSign in with your GPTZero account the first time you connect. AI detection, citation, and plagiarism scans are saved to your GPTZero scan history, with a link to each result. AI detection results are probabilistic: treat them as one signal, not as proof.",
     "developerName": "GPTZero",
     "category": "Education & Research",
     "capabilities": ["Interactive", "Read"],
