@@ -1,8 +1,8 @@
 {
   "name": "gptzero",
   "displayName": "GPTZero",
-  "version": "1.0.0",
-  "description": "Check whether text was written by AI and verify that citations are real, using your GPTZero account. Includes basic and sentence-level AI detection, a citation hallucination check, and a word-credit lookup.",
+  "version": "1.1.0",
+  "description": "Check whether text was written by AI, verify that citations are real, check for plagiarism, and proofread, using your GPTZero account. Includes basic and sentence-level AI detection, a citation hallucination check, a plagiarism scan, a grammar and clarity check, and a word-credit lookup.",
   "author": {
     "name": "GPTZero",
     "email": "support@gptzero.me",
@@ -10,5 +10,5 @@
   },
   "homepage": "https://gptzero.me",
   "license": "Proprietary",
-  "keywords": ["ai-detection", "citations", "hallucinations", "education", "writing"]
+  "keywords": ["ai-detection", "citations", "hallucinations", "plagiarism", "grammar", "education", "writing"]
 }

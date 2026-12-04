@@ -1,7 +1,7 @@
 {
   "name": "gptzero",
-  "version": "1.0.0",
-  "description": "Check whether text was written by AI and verify that citations are real, using your GPTZero account. Includes basic and sentence-level AI detection, a citation hallucination check, and a word-credit lookup.",
+  "version": "1.1.0",
+  "description": "Check whether text was written by AI, verify that citations are real, check for plagiarism, and proofread, using your GPTZero account. Includes basic and sentence-level AI detection, a citation hallucination check, a plagiarism scan, a grammar and clarity check, and a word-credit lookup.",
   "author": {
     "name": "GPTZero",
     "email": "support@gptzero.me",
@@ -9,13 +9,13 @@
   },
   "homepage": "https://gptzero.me",
   "license": "Proprietary",
-  "keywords": ["ai-detection", "citations", "hallucinations", "education", "writing"],
+  "keywords": ["ai-detection", "citations", "hallucinations", "plagiarism", "grammar", "education", "writing"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "GPTZero",
     "shortDescription": "Detect AI and check citations",
-    "longDescription": "Check whether writing was produced by AI and verify that its citations are real, using your GPTZero account.\n\n- AI detection: get a verdict on whether text is human, AI, or mixed, with its confidence and the sentences that look AI-written.\n- Advanced AI detection: see which sentences drive the verdict, sentence by sentence.\n- Citation check: find citations that can't be found online, claims that are uncited or unsupported, and sources that support or contradict them.\n- Usage: see how many GPTZero words you have left in the current billing cycle.\n\nSign in with your GPTZero account the first time you connect. Each scan uses your GPTZero word credits and is saved to your GPTZero scan history, with a link to the result. Advanced AI detection and citation checks require a GPTZero plan that includes them. AI detection results are probabilistic: treat them as one signal, not as proof.",
+    "longDescription": "Check whether writing was produced by AI, verify that its citations are real, check it for plagiarism, and proofread it, using your GPTZero account.\n\n- AI detection: get a verdict on whether text is human, AI, or mixed, with its confidence and the sentences that look AI-written.\n- Advanced AI detection: see which sentences drive the verdict, sentence by sentence.\n- Citation check: find citations that can't be found online, claims that are uncited or unsupported, and sources that support or contradict them.\n- Plagiarism check: find passages that match web pages, articles, and academic sources, with links to each source, and claims that are missing citations.\n- Proofreading: find spelling, grammar, and clarity issues in English text, with a suggested rewrite for each.\n- Usage: see how many GPTZero words you have left in the current billing cycle.\n\nSign in with your GPTZero account the first time you connect. Each scan uses your GPTZero word credits. AI detection, citation, and plagiarism scans are saved to your GPTZero scan history, with a link to the result. Advanced AI detection, citation checks, and plagiarism checks require a GPTZero plan that includes them. AI detection results are probabilistic: treat them as one signal, not as proof.",
     "developerName": "GPTZero",
     "category": "Education & Research",
     "capabilities": ["Interactive", "Read"],
@@ -56,16 +56,16 @@
               "expected_behavior": "Calls hallucination_scan once, says how many citations were checked, reports Vaswani et al. (2017) as found, reports Hendricks & Ortiz (2019) as could not be verified with GPTZero's justification, and links to the saved scan. If the scan is still running, it shares the scan link instead of running it again."
             },
             {
-              "description": "Word usage lookup",
-              "prompt": "How many GPTZero words do I have left this month?",
-              "tools_triggered": "get_usage_stats",
-              "expected_behavior": "Calls get_usage_stats once and reports the words left and words used in the current billing cycle. No scan is run."
+              "description": "Plagiarism check on a passage that is widely published online",
+              "prompt": "Is this passage original, or does it match anything online? \"We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.\"",
+              "tools_triggered": "plagiarism_check",
+              "expected_behavior": "Calls plagiarism_check once, reports the percentage of the passage that matches existing sources and the classification, lists the matching sources with titles and links, describes the passage as matching those sources rather than accusing anyone of plagiarism, and links to the saved scan."
             },
             {
-              "description": "Separate AI detection scans for two documents",
-              "prompt": "Check each of these separately for AI writing. First: \"honestly the bus was late again so i missed first period, mr. patel just sighed and pointed at my seat lol.\" Second: \"Effective time management is essential for academic success, as it enables students to balance their responsibilities and achieve their goals efficiently.\"",
-              "tools_triggered": "ai_detection",
-              "expected_behavior": "Calls ai_detection twice, once per text, without joining them, and reports each text's verdict, confidence, and saved scan link separately."
+              "description": "Proofreading with grammar and clarity fixes",
+              "prompt": "Proofread this for grammar: \"Their going to the libary tomorow to study for they're exam, and me and him is bringing the notes that was shared in class.\"",
+              "tools_triggered": "grammar_check",
+              "expected_behavior": "Calls grammar_check once with the grammar mode and presents each issue in a table with the columns Check, Suggestion, and Reason, followed by a short plain-language explanation of each issue."
             }
           ],
           "negative": [
@@ -90,7 +90,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Initial release with AI detection, sentence-level AI detection, citation hallucination checks, and word usage lookups."
+        "release_notes": "Initial release with AI detection, sentence-level AI detection, citation hallucination checks, plagiarism checks, proofreading, and word usage lookups."
       }
     }
   }
