@@ -12,7 +12,11 @@
             },
             "authorizationUrl": "https://api.gptzero.me/mcp/oauth/authorize",
             "tokenUrl": "https://api.gptzero.me/mcp/oauth/token",
-            "registrationUrl": "https://api.gptzero.me/mcp/oauth/register"
+            "registrationUrl": "https://api.gptzero.me/mcp/oauth/register",
+            "resource": "https://api.gptzero.me/mcp",
+            "baseScopes": [
+              "offline_access"
+            ]
           }
         }
       }
