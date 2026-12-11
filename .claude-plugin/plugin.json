@@ -9,6 +9,8 @@
     "url": "https://gptzero.me"
   },
   "homepage": "https://gptzero.me",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://gptzero.me/privacy-policy.html",
   "license": "Proprietary",
   "keywords": ["ai-detection", "citations", "hallucinations", "plagiarism", "grammar", "education", "writing"]
 }
