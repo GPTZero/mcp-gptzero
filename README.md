@@ -9,7 +9,7 @@ The plugin connects to the GPTZero MCP server at `https://api.gptzero.me/mcp` an
 - **detect-ai-writing**: scans text for AI writing with GPTZero's basic or advanced AI detection, and looks up how many GPTZero words you have left.
 - **check-citations**: runs GPTZero's hallucination scan, which checks whether each citation in a document exists online, flags uncited or unsupported claims, and retrieves sources that support or contradict them.
 - **check-plagiarism**: runs GPTZero's plagiarism scan, which finds passages that match web pages, articles, and academic sources, and flags claims that are missing citations.
-- **proofread**: runs GPTZero's grammar check, which finds spelling, grammar, and clarity issues in English text and suggests a rewrite for each.
+- **proofread**: runs GPTZero's grammar check, which finds spelling, grammar, and clarity issues in English text and suggests an edit for each.
 
 The server provides six tools: `ai_detection`, `advanced_ai_detection`, `hallucination_scan`, `plagiarism_check`, `grammar_check`, and `get_usage_stats`.
 
